@@ -504,7 +504,7 @@ def imagen_redes(destino, titulo, seccion=None, pie=""):
     """Imagen de 1200x630 con la marca Consulmed para la vista previa en redes sociales."""
     from PIL import Image, ImageDraw, ImageFont
     W, H = 1200, 630
-    img = _degradado(W, H, _hex("#0054a6"), _hex("#1b1464"))
+    img = _degradado(W, H, _hex("#174a99"), _hex("#07122b"))
     d = ImageDraw.Draw(img, "RGBA")
     for x in range(0, W, 24):  # trama de puntos como en el sitio
         for y in range(0, H, 24):
@@ -512,7 +512,7 @@ def imagen_redes(destino, titulo, seccion=None, pie=""):
     fuentes = BASE / "recursos" / "fuentes"
     negrita = lambda t: ImageFont.truetype(str(fuentes / "Nunito-800.ttf"), t)
     media = lambda t: ImageFont.truetype(str(fuentes / "Nunito-700.ttf"), t)
-    color_sec = _hex(config.SECCIONES[seccion][2]) if seccion else _hex("#6dcff6")
+    color_sec = _hex(config.SECCIONES[seccion][2]) if seccion else _hex("#9cc7ef")
     d.rectangle((0, 0, 14, H), fill=color_sec)
     logo = Image.open(BASE / "static" / "img" / "logo.png").convert("RGBA")
     logo = logo.resize((int(logo.width * 1.25), int(logo.height * 1.25)))

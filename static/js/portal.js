@@ -110,11 +110,11 @@ function buscarNovedades(q) {
   info.textContent = res.length ? res.length + ' resultado' + (res.length === 1 ? '' : 's') + ' para "' + q + '"' : 'No encontramos novedades para "' + q + '". Probá con otra palabra.';
   var S = window.SECCIONES || {};
   lista.innerHTML = res.map(function (r) {
-    var n = r.n, s = S[n.s] || ['', '', '#0054a6'];
+    var n = r.n, s = S[n.s] || ['', '', '#174a99'];
     return '<li class="fila" style="--color-seccion:' + s[2] + '"><time>' + n.d.split('-').reverse().join('/') + '</time><div>' +
       '<a class="fila-titulo" href="' + n.u + '">' + resaltar(n.t, terminos) + '</a>' +
       '<div class="fila-meta"><span class="fila-seccion">' + escapar(s[0]) + '</span> · ' + escapar(n.f) + '</div>' +
-      '<p style="margin:6px 0 0;font-size:14px;color:#4a5568">' + resaltar(n.r, terminos) + '</p></div></li>';
+      '<p style="margin:6px 0 0;font-size:14px;color:#5b6a82">' + resaltar(n.r, terminos) + '</p></div></li>';
   }).join('');
 }
 function iniciarBuscador() {

@@ -8,7 +8,7 @@
 <link rel="alternate" type="application/rss+xml" title="{{ sitio.nombre }} | {{ sitio.marca }}" href="{{ raiz }}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="{{ raiz }}static/css/font-awesome.min.css" rel="stylesheet">
 <link href="{{ raiz }}static/css/portal.css" rel="stylesheet">
 {% block cabecera_extra %}
@@ -25,11 +25,11 @@
 <body>
 <header class="encabezado">
   <div class="contenedor encabezado-fila">
-    <a class="marca" href="{{ raiz }}index.html" aria-label="Inicio">
-      <img src="{{ raiz }}static/img/logo.png" alt="Consulmed" width="192" height="47">
+    <div class="marca">
+      <a href="{{ raiz }}../" aria-label="Ir al sitio de Consulmed"><img src="{{ raiz }}static/img/logo.png" alt="Consulmed" width="192" height="47"></a>
       <span class="marca-sep"></span>
-      <span class="marca-portal">Novedades<br><b>Odontológicas</b></span>
-    </a>
+      <a class="marca-portal" href="{{ raiz }}index.html">Novedades</a>
+    </div>
     <form class="buscador" action="{{ raiz }}buscar.html" method="get" role="search">
       <input type="search" name="q" placeholder="Buscar novedades…" aria-label="Buscar novedades">
       <button type="submit" aria-label="Buscar"><i class="fa fa-search"></i></button>
@@ -43,7 +43,7 @@
         {% for slug, s in secciones.items() %}
         <li><a href="{{ raiz }}seccion/{{ slug }}.html" class="{% if activa == slug %}activa{% endif %}">{{ cortos[slug] }}</a></li>
         {% endfor %}
-        <li class="nav-rss"><a href="{{ raiz }}feed.xml" title="Suscribirse por RSS"><i class="fa fa-rss"></i> RSS</a></li>
+        <li class="nav-volver"><a href="{{ raiz }}../"><i class="fa fa-angle-left"></i> Volver a Consulmed</a></li>
       </ul>
     </div>
   </nav>
@@ -68,44 +68,17 @@
 </main>
 
 <footer class="pie">
-  <div class="contenedor pie-grilla">
-    <div>
+  <div class="contenedor">
+    <div class="pie-fila">
       <img src="{{ raiz }}static/img/logo.png" alt="Consulmed" width="160" height="39">
-      <p class="pie-lema">Generadores de sonrisas</p>
-      <p>Prestación, administración y financiamiento de servicios odontológicos. Líder en el mercado de la odontología en Argentina.</p>
-      <p class="pie-redes">
-        <a href="{{ sitio.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
-        <a href="{{ sitio.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
-        <a href="{{ raiz }}feed.xml" aria-label="RSS"><i class="fa fa-rss"></i></a>
-      </p>
-    </div>
-    <div>
-      <h4>Secciones</h4>
-      <ul>
-        <li><a href="{{ raiz }}ultimas/index.html">Últimas novedades</a></li>
-        {% for slug, s in secciones.items() %}<li><a href="{{ raiz }}seccion/{{ slug }}.html">{{ s[0] }}</a></li>{% endfor %}
-      </ul>
-    </div>
-    <div>
-      <h4>El portal</h4>
+      <p>© {{ anio }} Consulmed Emprendimientos Odontológico S.A.<br>Actualizado: {{ generado }}</p>
       <ul>
         <li><a href="{{ raiz }}fuentes.html">Fuentes y criterio editorial</a></li>
-        <li><a href="{{ raiz }}buscar.html">Buscador</a></li>
-        <li><a href="{{ raiz }}feed.xml">Suscripción RSS</a></li>
-        <li><a href="{{ sitio.url_consulmed }}" target="_blank" rel="noopener">consulmed.com.ar</a></li>
+        <li><a href="{{ raiz }}feed.xml">RSS</a></li>
+        <li><a href="{{ raiz }}../DNproteccionDatosPersonales.jpg">Protección de datos personales</a></li>
       </ul>
     </div>
-    <div>
-      <h4>Contacto</h4>
-      <p><a class="pie-tel" href="{{ sitio.telefono_link }}"><i class="fa fa-phone"></i> Call Center: {{ sitio.telefono }}</a></p>
-      <p class="pie-cifras"><b>{{ total_notas }}</b> novedades · <b>{{ total_fuentes }}</b> medios · <b>{{ total_idiomas }}</b> idiomas</p>
-      <p class="pie-act">Actualizado: {{ generado }}</p>
-    </div>
-  </div>
-  <div class="pie-legal">
-    <div class="contenedor">
-      Las notas de este portal son resúmenes propios en español de publicaciones de terceros, con enlace a la fuente original. Los derechos de cada nota pertenecen a su medio y autores. La traducción y el resumen se realizan con asistencia de inteligencia artificial: ante decisiones clínicas, consultá siempre la fuente original. © {{ anio }} Consulmed.
-    </div>
+    <p class="pie-legal">Las notas de este portal son resúmenes propios en español de publicaciones de terceros, con enlace a la fuente original. Los derechos de cada nota pertenecen a su medio y autores. La traducción y el resumen se realizan con asistencia de inteligencia artificial: ante decisiones clínicas, consultá siempre la fuente original.</p>
   </div>
 </footer>
 <script src="{{ raiz }}static/js/portal.js"></script>
