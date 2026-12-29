@@ -197,6 +197,16 @@ def api_claude(sistema, contenido, max_tokens=4000):
             with urllib.request.urlopen(req, timeout=180) as r:
                 resp = json.loads(r.read())
             return "".join(b.get("text", "") for b in resp["content"])
+        except urllib.error.HTTPError as e:
+            detalle = " ".join(e.read().decode("utf-8", errors="replace").split())[:500]
+            if 400 <= e.code < 500 and e.code not in (408, 409, 429):
+                # Clave inválida, sin crédito, modelo inexistente…: reintentar no lo arregla.
+                # "::error::" lo muestra en el resumen de la corrida en GitHub Actions.
+                print(f"::error::API de Claude {e.code}: {detalle}")
+                return None
+            espera = 10 * (intento + 1)
+            print(f"  reintento en {espera}s ({e.code}: {detalle})")
+            time.sleep(espera)
         except Exception as e:
             espera = 10 * (intento + 1)
             print(f"  reintento en {espera}s ({e})")
