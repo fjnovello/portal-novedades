@@ -180,13 +180,16 @@ Reglas:
 Respondé ÚNICAMENTE con un arreglo JSON, un objeto por nota y en el mismo orden, con las claves: id, titulo, resumen, por_que_importa, seccion, argentina, etiquetas, relevante, importancia."""
 
 
-def api_claude(sistema, contenido, max_tokens=4000):
+def api_claude(sistema, contenido, max_tokens=16000):
     """Llama a la API de Claude y devuelve el texto de la respuesta (o None)."""
     clave = os.environ.get("ANTHROPIC_API_KEY")
     if not clave:
         raise SystemExit("Falta la variable de entorno ANTHROPIC_API_KEY.")
     modelo = os.environ.get("CLAUDE_MODEL", config.MODELO_CLAUDE)
+    # El modelo razona antes de responder y eso cuenta dentro de max_tokens: con esfuerzo bajo y un tope
+    # holgado la respuesta no llega cortada (se paga lo que se usa, no el tope).
     cuerpo = {"model": modelo, "max_tokens": max_tokens, "system": sistema,
+              "output_config": {"effort": "low"},
               "messages": [{"role": "user", "content": contenido}]}
     req = urllib.request.Request(
         "https://api.anthropic.com/v1/messages", data=json.dumps(cuerpo).encode("utf-8"),
@@ -196,6 +199,9 @@ def api_claude(sistema, contenido, max_tokens=4000):
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
                 resp = json.loads(r.read())
+            if resp.get("stop_reason") != "end_turn":
+                print(f"::error::Respuesta incompleta de Claude: {resp.get('stop_reason')} {resp.get('usage')}")
+                return None
             return "".join(b.get("text", "") for b in resp["content"])
         except urllib.error.HTTPError as e:
             detalle = " ".join(e.read().decode("utf-8", errors="replace").split())[:500]
@@ -222,7 +228,8 @@ def llamar_claude(items):
         return []
     try:
         return json.loads(texto[texto.find("["): texto.rfind("]") + 1])
-    except ValueError:
+    except ValueError as e:
+        print(f"::error::Claude no devolvió un JSON válido ({e}). Empieza con: {texto[:150]!r}")
         return []
 
 
@@ -425,7 +432,7 @@ def completar():
         if not con_api:
             continue
         traduccion = api_claude(PROMPT_COMPLETA, f"Medio: {a['fuente']}\nTítulo: {a['titulo_original']}\n\n{texto}",
-                                max_tokens=8000)
+                                max_tokens=16000)
         if traduccion and len(traduccion.split()) > 40:
             a["cuerpo"] = traduccion.strip()
             completas += 1
